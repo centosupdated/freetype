@@ -7,7 +7,7 @@
 Summary: A free and portable font rendering engine
 Name: freetype
 Version: 2.4.11
-Release: 11%{?dist}
+Release: 12%{?dist}
 License: (FTL or GPLv2+) and BSD and MIT and Public Domain and zlib with acknowledgement
 Group: System Environment/Libraries
 URL: http://www.freetype.org
@@ -53,6 +53,7 @@ Patch107:  freetype-2.4.11-unsigned-long.patch
 Patch108:  freetype-2.4.11-CVE-2014-9674b.patch
 Patch109:  freetype-2.4.11-pcf-read-a.patch
 Patch110:  freetype-2.4.11-pcf-read-b.patch
+Patch111:  freetype-2.4.11-inode-overflow.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-root-%(%{__id_u} -n)
 
@@ -136,10 +137,11 @@ popd
 %patch108 -p1 -b .CVE-2014-9674b
 %patch109 -p1 -b .pcf-read-a
 %patch110 -p1 -b .pcf-read-b
+%patch111 -p1 -b .inode-overflow
 
 %build
 
-%configure --disable-static
+%configure --disable-static CFLAGS="%optflags -D_FILE_OFFSET_BITS=64"
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' builds/unix/libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' builds/unix/libtool
 make %{?_smp_mflags}
@@ -253,6 +255,10 @@ rm -rf $RPM_BUILD_ROOT
 %doc docs/tutorial
 
 %changelog
+* Tue Mar 22 2016 Marek Kasik <mkasik@redhat.com> - 2.4.11-12
+- Define _FILE_OFFSET_BITS=64 to handle inodes higher than or equal to 2^31
+- Resolves: #1303268
+
 * Tue Mar 10 2015 Marek Kasik <mkasik@redhat.com> - 2.4.11-11
 - Fixes CVE-2014-9657
    - Check minimum size of `record_size'.
