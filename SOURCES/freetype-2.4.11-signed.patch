@@ -180,7 +180,7 @@
 +
    FT_BASE_DEF( FT_UShort )
    FT_Stream_ReadUShortLE( FT_Stream  stream,
-                          FT_Error*  error )
+                           FT_Error*  error )
 @@ -577,6 +716,53 @@
    }
  
@@ -234,7 +234,7 @@
 +
    FT_BASE_DEF( FT_ULong )
    FT_Stream_ReadUOffset( FT_Stream  stream,
-                         FT_Error*  error )
+                          FT_Error*  error )
 @@ -624,6 +810,53 @@
    }
  
@@ -288,7 +288,7 @@
 +
    FT_BASE_DEF( FT_ULong )
    FT_Stream_ReadULong( FT_Stream  stream,
-                       FT_Error*  error )
+                        FT_Error*  error )
 @@ -671,6 +904,53 @@
    }
  
@@ -342,7 +342,7 @@
 +
    FT_BASE_DEF( FT_ULong )
    FT_Stream_ReadULongLE( FT_Stream  stream,
-                         FT_Error*  error )
+                          FT_Error*  error )
 @@ -714,6 +994,53 @@
                 " invalid i/o; pos = 0x%lx, size = 0x%lx\n",
                 stream->pos, stream->size ));
