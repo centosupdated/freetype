@@ -7,7 +7,7 @@
 Summary: A free and portable font rendering engine
 Name: freetype
 Version: 2.8
-Release: 14%{?dist}
+Release: 14%{?dist}.1
 License: (FTL or GPLv2+) and BSD and MIT and Public Domain and zlib with acknowledgement
 Group: System Environment/Libraries
 URL: http://www.freetype.org
@@ -49,6 +49,10 @@ Patch11:  freetype-2.8-avar-table-load.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1657479
 Patch12:  freetype-2.8-bw-rendering.patch
 Patch13:  freetype-2.8-bw-hinting.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1890210
+Patch14:  freetype-2.8-png-bitmap-size.patch
+Patch15:  freetype-2.8-png-memory-leak.patch
 
 BuildRequires: libX11-devel
 BuildRequires: libpng-devel
@@ -119,6 +123,8 @@ popd
 %patch11 -p1 -b .avar-table-load
 %patch12 -p1 -b .bw-rendering
 %patch13 -p1 -b .bw-hinting
+%patch14 -p1 -b .png-bitmap-size
+%patch15 -p1 -b .png-memory-leak
 
 %build
 
@@ -234,6 +240,11 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.{a,la}
 %{_mandir}/man1/*
 
 %changelog
+* Fri Oct 30 2020 Marek Kasik <mkasik@redhat.com> - 2.8-14.el7_9.1
+- Test bitmap size earlier for PNGs
+- Fix memory leak in pngshim.c
+- Resolves: #1891635
+
 * Mon Mar 11 2019 Marek Kasik <mkasik@redhat.com> - 2.8-14
 - Fix rendering in monochrome mode
 - Resolves: #1657479
