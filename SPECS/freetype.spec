@@ -3,7 +3,7 @@
 Summary: A free and portable font rendering engine
 Name: freetype
 Version: 2.9.1
-Release: 4%{?dist}.1
+Release: 9%{?dist}
 License: (FTL or GPLv2+) and BSD and MIT and Public Domain and zlib with acknowledgement
 Group: System Environment/Libraries
 URL: http://www.freetype.org
@@ -31,6 +31,16 @@ Patch6:  freetype-2.9.1-covscan.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1890210
 Patch7:  freetype-2.9.1-png-bitmap-size.patch
 Patch8:  freetype-2.9.1-png-memory-leak.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2077989
+Patch9:  freetype-2.9.1-avoid-invalid-face-index.patch
+Patch10: freetype-2.9.1-windres.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2077991
+Patch11:  freetype-2.9.1-properly-guard-face-index.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2077985
+Patch12:  freetype-2.9.1-guard-face-size.patch
 
 BuildRequires: libX11-devel
 BuildRequires: libpng-devel
@@ -92,6 +102,10 @@ popd
 %patch6 -p1 -b .covscan
 %patch7 -p1 -b .png-bitmap-size
 %patch8 -p1 -b .png-memory-leak
+%patch9 -p1 -b .avoid-invalid-face-index
+%patch10 -p1 -b .windres
+%patch11 -p1 -b .properly-guard-face-index
+%patch12 -p1 -b .guard-face-size
 
 %build
 
@@ -204,10 +218,26 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.{a,la}
 %{_mandir}/man1/*
 
 %changelog
-* Fri Oct 30 2020 Marek Kasik <mkasik@redhat.com> - 2.9.1-4.el8_3.1
+* Fri May 27 2022 Marek Kasik <mkasik@redhat.com> - 2.9.1-9
+- Guard face->size
+- Resolves: #2079279
+
+* Thu May 26 2022 Marek Kasik <mkasik@redhat.com> - 2.9.1-8
+- Properly guard "face_index"
+- Resolves: #2079261
+
+* Thu May 26 2022 Marek Kasik <mkasik@redhat.com> - 2.9.1-7
+- Do not search for windres
+- Resolves: #2079270
+
+* Wed May 25 2022 Marek Kasik <mkasik@redhat.com> - 2.9.1-6
+- Avoid invalid face index
+- Resolves: #2079270
+
+* Thu Nov  5 2020 Marek Kasik <mkasik@redhat.com> - 2.9.1-5
 - Test bitmap size earlier for PNGs
 - Fix memory leak in pngshim.c
-- Resolves: #1891905
+- Resolves: #1891906
 
 * Fri Dec  7 2018 Marek Kasik <mkasik@redhat.com> - 2.9.1-4
 - Use pkgconf in freetype-config.in directly (RPMDiff)
